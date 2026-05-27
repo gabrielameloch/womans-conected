@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-lora);
+  --color-primary: #7c3aed;
+  --color-primary-dark: #5b21b6;
+  --color-secondary: #ec4899;
+  --color-background: #fdf7ff;
+  --color-ink: #1f2937;
+  --color-muted: #6b7280;
+  --color-safe: #10b981;
+  --color-card: #ffffff;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fdf7ff;
+  color: #1f2937;
+}
+
+::selection {
+  background: rgb(236 72 153 / 0.18);
+  color: #5b21b6;
+}
+
+@layer base {
+  a,
+  button,
+  input,
+  textarea {
+    @apply outline-primary;
+  }
+}
+
+@layer components {
+  .section-space {
+    @apply scroll-mt-24 py-16 sm:py-20 lg:py-24;
+  }
+
+  .soft-card {
+    @apply rounded-3xl border border-purple-100/80 bg-white shadow-[0_12px_44px_-20px_rgba(76,29,149,0.18)];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+}
